@@ -110,15 +110,13 @@ where the parameter is the name of the child object. The order that you add the 
           <xs:element name="MattTrust" type="obj:Matter_MattTrust_EditChild" minOccurs="0" />
           <xs:element name="MattTaxArticle" type="obj:Matter_MattTaxArticle_EditChild" minOccurs="0" />
           <xs:element name="MattNote" type="obj:Matter_MattNote_EditChild" minOccurs="0" />
-
-          any custom children that you have created will appear here...
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
 ```
 
-So you can see that MattDate is the first child and must be added before MattRate.
+So you can see that MattDate is the first child and must be added before MattRate. Note that any custom objects that have been added to Matter as a child will also be listed in the above schema.
 
 You must now choose the operation to perform on the child record. This uses exactly the same interface as the parent object, so for example:
 
@@ -140,3 +138,13 @@ rate.AddAttribute("IsActive", true);
 ```
 
 There is no reference that you can refer to in order to determine whether a child is automatically added, but you can observe the behaviour in the front end of 3e.
+
+## Run the Process
+
+There are two ways to run the action(s) that have been constructed using the process object. The quick and simple way is
+
+`RunProcess.ExecuteProcess(Process p, WindowsIdentity wi = null, string endpointName = null)`
+
+* p is the process object constructed above,
+* wi is an optional parameter specifying the windows account which will be used to run the process. The account must therefore be registered in 3e and be granted the correct permissions. If this parameter is not specified then 3e will try to run the specified process in the context of the account being used to run the application.
+* endpointName is an optional parameter specifying which endpoint in the .config file will be used. This can be used to select between different 3e environments. If more than one endpoint has been defined then this parameter must be specified.
