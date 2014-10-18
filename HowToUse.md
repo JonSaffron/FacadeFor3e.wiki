@@ -148,3 +148,11 @@ There are two ways to run the action(s) that have been constructed using the pro
 * p is the process object constructed above,
 * wi is an optional parameter specifying the windows account which will be used to run the process. The account must therefore be registered in 3e and be granted the correct permissions. If this parameter is not specified then 3e will try to run the specified process in the context of the account being used to run the application.
 * endpointName is an optional parameter specifying which endpoint in the .config file will be used. This can be used to select between different 3e environments. If more than one endpoint has been defined then this parameter must be specified.
+
+The second way is to pass in a RunProcessParameters object. The object has the following properties:
+
+* Request: an XmlDocument that contains the actual request to be submitted to 3e. This property will be automatically populated when a Process is passed during construction.
+* GetKey: a boolean that indicates whether to try to return the primary key of a newly added record. This can be used to determine the index of a new matter record, and also returns newly created guids too.
+* AccountToImpersonate: a WindowsIdentity object that specifies which user account to run the 3e as.
+* EndpointName: the name of the endpoint to use for connecting to the required 3e instance, as defined in the application's .config file
+* ThrowExceptionIfProcessDoesNotComplete: a boolean indicating that the library should check if the request completed and throw an exception when it doesn't. This could happen if you try to call an out of the box 3e process that contains a page step. Normally you'd set this, but if your process is designed as a workflow which should be left on a user or group's dashboard then clear this flag.
