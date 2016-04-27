@@ -14,25 +14,32 @@ You then need to specify the operation to perform. To insert a new record, use:
 var op = p.AddOperation();
 ```
 
-To update or delete a record you need to specify which record. The first way is to pass in the primary key value which will be either a string, an integer, or a guid:
+To update or delete a record you need to specify which record. The first way is to pass in the primary key value which will be either a string, an integer, a guid, or a date:
 
 ```c#
 var op = p.EditOperation(12345);
 ```
 
-Some archetypes in 3e like Matter, Client, Timekeeper, and BankAcct have an alias property which you can use as an alternative identifier. You should specify the name of the alias column, and the alias value itself will always be a string:
+Some archetypes in 3e like Matter, Client, Timekeeper, and BankAcct have an alternative unique identifier which provide a more user-friendly way to identify a particular record. For example, you can start an edit operation on a Matter record by specifying the value of the matter number:
 
 ```c#
 var op = p.EditOperationByAlias("Number", "LS1000.00001");
 ```
+You can specify any attribute on the underlying archetype as the alias column to search, but the search must result in finding one and only one record so the value must be unique within the entire table of records.
 
-You can also select a record by its position:
+When you want to edit or delete a record in a child collection, there are two more options that become available. Firstly, you can select a record by its position:
 
 ```c#
 var op = p.EditOperationByPosition(0);
 ```
+The position parameter indicates the zero-based index within the child collection. You would typically use this option when creating a new matter or timekeeper.
 
-though this option is more useful when a child record needs to be updated.
+Secondly, you can select a record by searching the child collection for a particular value in a specified field:
+```c#
+var op = p.EditOperationByKeyField("EffStart", dateFinancialYearBegan);
+```
+The first record in the child collection which matches the criteria will be returned. This can be useful for selecting a particular effective dated record, as the date will be unique within the child collection though not unique throughout the entire table.
+
 
 You can perform more than one operation within the same call to the process by simply adding additional Add, Edit or Delete operations:
 
@@ -42,7 +49,7 @@ p.DeleteOperationByAlias("Number", "MT1000.99998");
 p.DeleteOperationByAlias("Number", "MT1000.99997");
 ```
 
-A delete operation will delete the specified record, plus any and all related child records as defined by the definition of the 3e Object.
+A delete operation will delete the specified record, plus any and all related child records as defined by the definition of the 3e Object. Attributes and children cannot be specified on a Delete operation.
 
 ## Set attribute values
 
